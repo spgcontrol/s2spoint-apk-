@@ -55,6 +55,9 @@ jobs:
           if [ -f icon.png ]; then
             mkdir -p assets
             cp icon.png assets/icon.png
+            # Ícono adaptativo: fondo (gradiente) + foreground (A) => sin caja/borde
+            [ -f icon-foreground.png ] && cp icon-foreground.png assets/icon-foreground.png
+            [ -f icon-background.png ] && cp icon-background.png assets/icon-background.png
             npx @capacitor/assets generate --android --iconBackgroundColor "#0B1220" --iconBackgroundColorDark "#0B1220" || echo "iconos: continuo"
           else
             echo "No hay icon.png"
